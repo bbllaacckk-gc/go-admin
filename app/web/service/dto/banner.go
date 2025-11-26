@@ -1,0 +1,55 @@
+package dto
+
+import (
+	"go-admin/common/dto"
+)
+
+// SysConfigGetPageReq 列表或者搜索使用结构体
+type BannerGetPageReq struct {
+	dto.Pagination `search:"-"`
+	ConfigName     string `form:"configName" search:"type:contains;column:config_name;table:mk_info_banner"`
+	BannerOrder
+	Id string `search:"type:contains;column:id;table:mk_info_banner" form:"id"`
+}
+
+type BannerOrder struct {
+	Id string `search:"type:order;column:id;table:mk_info_banner" form:"id"`
+	//ConfigNameOrder string `search:"type:order;column:config_name;table:mk_info_banner" form:"configNameOrder"`
+}
+
+func (m *BannerGetPageReq) GetNeedSearch() interface{} {
+	return *m
+}
+
+// SysConfigControl 增、改使用的结构体
+//type SysConfigControl struct {
+//	Id          int    `uri:"Id" comment:"编码"` // 编码
+//	ConfigName  string `json:"configName" comment:""`
+//	ConfigKey   string `uri:"configKey" json:"configKey" comment:""`
+//	ConfigValue string `json:"configValue" comment:""`
+//	ConfigType  string `json:"configType" comment:""`
+//	IsFrontend  string `json:"isFrontend"`
+//	Remark      string `json:"remark" comment:""`
+//	common.ControlBy
+//}
+//
+//// Generate 结构体数据转化 从 SysConfigControl 至 system.SysConfig 对应的模型
+//func (s *SysConfigControl) Generate(model *models.SysConfig) {
+//	if s.Id == 0 {
+//		model.Model = common.Model{Id: s.Id}
+//	}
+//	model.ConfigName = s.ConfigName
+//	model.ConfigKey = s.ConfigKey
+//	model.ConfigValue = s.ConfigValue
+//	model.ConfigType = s.ConfigType
+//	model.IsFrontend = s.IsFrontend
+//	model.Remark = s.Remark
+//
+//}
+//
+//// GetId 获取数据对应的ID
+//func (s *SysConfigControl) GetId() interface{} {
+//	return s.Id
+//}
+
+// GetSetSysConfigReq 增、改使用的结构体
